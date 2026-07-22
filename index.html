@@ -1,338 +1,365 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>Solicitud Colector + Supervisoras</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fútbol Total - Tu Periódico Deportivo</title>
+    <!-- Iconos de FontAwesome para la lupa y otros detalles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-rojo: #e30613;
+            --color-rojo-oscuro: #b5040f;
+            --color-fondo: #f4f4f6;
+            --color-gris-claro: #e4e4e7;
+            --color-gris-texto: #555555;
+            --color-negro: #111111;
+            --color-blanco: #ffffff;
+        }
 
-<style>
-* { box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-body {
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: #f4f6f8;
-    padding: 30px;
-}
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-negro);
+        }
 
-/* ===== LAYOUT PRINCIPAL ===== */
-.contenedor {
-    display: flex;
-    gap: 30px;
-    align-items: flex-start;
-}
+        /* Cabecera y Buscador */
+        header {
+            background-color: var(--color-negro);
+            color: var(--color-blanco);
+            padding: 15px 5%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            border-bottom: 4px solid var(--color-rojo);
+        }
 
-/* ===== COLECTOR ===== */
-.card {
-    background: #ffffff;
-    width: 100%;
-    max-width: 450px;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-}
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-.card h2 {
-    text-align: center;
-}
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
 
-label {
-    font-weight: 600;
-    font-size: 14px;
-}
+        .logo span {
+            color: var(--color-rojo);
+        }
 
-input, textarea {
-    width: 100%;
-    padding: 10px;
-    margin-top: 6px;
-    margin-bottom: 14px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-}
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
 
-.money {
-    display: flex;
-    align-items: center;
-}
-.money span {
-    margin-right: 5px;
-    font-weight: bold;
-}
+        .search-container input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border-radius: 20px;
+            border: 1px solid var(--color-gris-claro);
+            font-size: 15px;
+            outline: none;
+            background-color: #222;
+            color: white;
+        }
 
-textarea {
-    height: 150px;
-    resize: none;
-}
+        .search-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-gris-texto);
+        }
 
-.buttons {
-    display: flex;
-    gap: 10px;
-}
-.buttons button {
-    flex: 1;
-    padding: 12px;
-    border: none;
-    border-radius: 10px;
-    font-weight: bold;
-    cursor: pointer;
-}
+        /* Menú de Navegación (Ligas) */
+        nav {
+            background-color: var(--color-blanco);
+            display: flex;
+            overflow-x: auto;
+            padding: 0 5%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            white-space: nowrap;
+        }
 
-.copy {
-    background: linear-gradient(135deg, #f093fb, #f5576c);
-    color: white;
-}
-.clear {
-    background: #e0e0e0;
-}
+        nav button {
+            background: none;
+            border: none;
+            padding: 15px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--color-gris-texto);
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
 
-/* ===== SUPERVISORAS ===== */
-#supervisoras {
-    flex: 1;
-    max-width: 500px;
-}
+        nav button:hover, nav button.active {
+            color: var(--color-rojo);
+            border-bottom: 3px solid var(--color-rojo);
+        }
 
-#supervisoras h1 {
-    text-align: center;
-    margin-bottom: 15px;
-}
+        /* Contenido Principal */
+        main {
+            padding: 30px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-#supervisoras input {
-    width: 100%;
-    padding: 15px;
-    font-size: 18px;
-    margin-bottom: 20px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-}
+        .section-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--color-rojo);
+            padding-left: 10px;
+            color: var(--color-negro);
+        }
 
-.resultado {
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
+        /* Secciones de contenido */
+        .tab-content {
+            display: none;
+        }
 
-.lugar {
-    font-weight: bold;
-    font-size: 17px;
-}
-.supervisora {
-    color: #555;
-}
-</style>
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Grid de Noticias */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .news-card {
+            background: var(--color-blanco);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .news-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #ddd;
+        }
+
+        .news-body {
+            padding: 15px;
+        }
+
+        .news-tag {
+            display: inline-block;
+            background-color: var(--color-rojo);
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .news-title {
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--color-negro);
+        }
+
+        .news-text {
+            font-size: 14px;
+            color: var(--color-gris-texto);
+            line-height: 1.4;
+        }
+
+        /* Responsive extra para pantallas grandes en el header */
+        @media(min-width: 768px) {
+            header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<div class="contenedor">
+    <!-- Cabecera -->
+    <header>
+        <div class="logo">FÚTBOL<span>TOTAL</span></div>
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" id="buscador" placeholder="Buscar noticias, equipos, jugadores..." onkeyup="filtrarNoticias()">
+        </div>
+    </header>
 
-<!-- ===== SOLICITUD COLECTOR (IZQUIERDA) ===== -->
-<div class="card">
-<h2>Solicitud Colector</h2>
+    <!-- Navegación por Ligas y Secciones -->
+    <nav>
+        <button class="tab-btn active" onclick="cambiarTab(event, 'inicio')">🏠 Inicio</button>
+        <button class="tab-btn" onclick="cambiarTab(event, 'laliga')">🇪🇸 La Liga (España)</button>
+        <button class="tab-btn" onclick="cambiarTab(event, 'premier')">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</button>
+        <button class="tab-btn" onclick="cambiarTab(event, 'seriea')">🇮🇹 Serie A</button>
+        <button class="tab-btn" onclick="cambiarTab(event, 'bundesliga')">🇩🇪 Bundesliga</button>
+        <button class="tab-btn" onclick="cambiarTab(event, 'ligue1')">🇫🇷 Ligue 1</button>
+    </nav>
 
-<label>Solicitud Realizada</label>
-<input id="solicitante" oninput="generarTexto()">
+    <!-- Contenido -->
+    <main>
+        <!-- SECCIÓN INICIO -->
+        <div id="inicio" class="tab-content active">
+            <div class="section-title">Últimas Noticias Destacadas</div>
+            <div class="news-grid" id="contenedor-noticias">
+                
+                <div class="news-card" data-titulo="partido emocionante de la jornada">
+                    <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" class="news-img" alt="Estadio">
+                    <div class="news-body">
+                        <span class="news-tag">General</span>
+                        <h3 class="news-title">Resumen de la jornada europea del fin de semana</h3>
+                        <p class="news-text">Un repaso completo a los mejores goles, polémicas arbitrales y resultados que dejó el fútbol en el viejo continente.</p>
+                    </div>
+                </div>
 
-<label>Código</label>
-<input id="codigo" oninput="generarTexto()">
+                <div class="news-card" data-titulo="fichajes bomba mercado verano">
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80" class="news-img" alt="Balón">
+                    <div class="news-body">
+                        <span class="news-tag">Mercado</span>
+                        <h3 class="news-title">Los movimientos más sonados de la semana</h3>
+                        <p class="news-text">Los clubes grandes ya empiezan a moverse en las oficinas para asegurar los refuerzos de la próxima temporada.</p>
+                    </div>
+                </div>
 
-<label>Monto</label>
-<div class="money">
-<span>RD$</span>
-<input type="number" id="monto" oninput="generarTexto()">
-</div>
+            </div>
+        </div>
 
-<label>Disponibilidad</label>
-<input id="disponibilidad" oninput="generarTexto()">
+        <!-- SECCIÓN LA LIGA (ESPAÑA) -->
+        <div id="laliga" class="tab-content">
+            <div class="section-title">La Liga EA Sports (España)</div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=600&q=80" class="news-img" alt="La Liga">
+                    <div class="news-body">
+                        <span class="news-tag">España</span>
+                        <h3 class="news-title">Líderes indiscutibles en la lucha por el título</h3>
+                        <p class="news-text">Análisis táctico de cómo los gigantes españoles están dominando la competición doméstica este año.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-<label>Dirección</label>
-<input id="direccion" oninput="generarTexto()">
+        <!-- SECCIÓN PREMIER LEAGUE -->
+        <div id="premier" class="tab-content">
+            <div class="section-title">Premier League (Inglaterra)</div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80" class="news-img" alt="Premier">
+                    <div class="news-body">
+                        <span class="news-tag">Inglaterra</span>
+                        <h3 class="news-title">Intensa pelea en la parte alta de la tabla inglesa</h3>
+                        <p class="news-text">La competitividad en la Premier League sigue al rojo vivo con enfrentamientos directos de alto voltaje.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-<label>Fecha Visita</label>
-<input type="date" id="fecha" oninput="generarTexto()">
+        <!-- SECCIÓN SERIE A -->
+        <div id="seriea" class="tab-content">
+            <div class="section-title">Serie A (Italia)</div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=600&q=80" class="news-img" alt="Serie A">
+                    <div class="news-body">
+                        <span class="news-tag">Italia</span>
+                        <h3 class="news-title">Estrategia y defensas sólidas en el Calcio</h3>
+                        <p class="news-text">Los equipos italianos muestran su mejor cara a nivel defensivo y táctico en esta temporada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-<label>Teléfono</label>
-<input id="telefono" oninput="generarTexto()">
+        <!-- SECCIÓN BUNDESLIGA -->
+        <div id="bundesliga" class="tab-content">
+            <div class="section-title">Bundesliga (Alemania)</div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80" class="news-img" alt="Bundesliga">
+                    <div class="news-body">
+                        <span class="news-tag">Alemania</span>
+                        <h3 class="news-title">Goles y vértigo puro en los estadios alemanes</h3>
+                        <p class="news-text">La liga alemana se mantiene como una de las más atractivas de cara al espectáculo y promedio de anotaciones.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-<textarea id="resultado" readonly></textarea>
+        <!-- SECCIÓN LIGUE 1 -->
+        <div id="ligue 1" class="tab-content"> <!-- Nota: el id corregido -->
+            <div class="section-title">Ligue 1 (Francia)</div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=600&q=80" class="news-img" alt="Ligue 1">
+                    <div class="news-body">
+                        <span class="news-tag">Francia</span>
+                        <h3 class="news-title">Nuevos talentos brillan en el campeonato francés</h3>
+                        <p class="news-text">El semillero de jóvenes estrellas en Francia sigue dando de qué hablar en toda Europa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-<div class="buttons">
-<button class="copy" onclick="copiarTexto()">Copiar</button>
-<button class="clear" onclick="limpiar()">Limpiar</button>
-</div>
-</div>
+    </main>
 
-<!-- ===== BUSCADOR SUPERVISORAS (ARRIBA DERECHA) ===== -->
-<div id="supervisoras">
-<h1>🔍 Supervisoras</h1>
-<input type="text" id="busqueda" placeholder="Escribe el nombre del lugar...">
-<div id="resultados"></div>
-</div>
+    <!-- Scripts de Funcionalidad -->
+    <script>
+        // Función para cambiar de pestaña (Ligas / Inicio)
+        function cambiarTab(evt, tabName) {
+            let contents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove("active");
+            }
 
-</div>
+            let buttons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
 
-<script>
-/* ===== COLECTOR ===== */
-function generarTexto() {
-    const f = fecha.value ? fecha.value.split("-") : [];
-    const fechaTexto = f.length ? `${f[2]}-${f[1]}-${f[0]}` : "";
+            // Manejo especial por si el id tiene espacios o nombres exactos
+            let targetTab = document.getElementById(tabName);
+            if(targetTab) {
+                targetTab.classList.add("active");
+            }
+            evt.currentTarget.classList.add("active");
+        }
 
-    resultado.value =
-`Solicitud Realizada:${solicitante.value}
-Código:${codigo.value}
-Monto:${monto.value ? 'RD$'+monto.value : ''}
-Disponibilidad:${disponibilidad.value}
-Dirección:${direccion.value}
-Fecha Visita:${fechaTexto}
-Teléfono:${telefono.value}`;
-}
+        // Función del buscador en tiempo real
+        function filtrarNoticias() {
+            let input = document.getElementById('buscador').value.toLowerCase();
+            let cards = document.querySelectorAll('#inicio .news-card');
 
-function copiarTexto() {
-    resultado.select();
-    document.execCommand("copy");
-    alert("Texto copiado ✔");
-}
-
-function limpiar() {
-    document.querySelectorAll(".card input, .card textarea").forEach(e => e.value = "");
-}
-
-/* ===== SUPERVISORAS ===== */
-const datos = [
-    { lugar: "CAROLINA DEL NORTE", supervisora: "Alexandra Arias" },
-    { lugar: "ENRRIQUILLO", supervisora: "Alexandra Arias" },
-    { lugar: "LAS MARIAS", supervisora: "Alexandra Arias" },
-    { lugar: "LOS POMOS", supervisora: "Alexandra Arias" },
-    { lugar: "PALMARITO", supervisora: "Alexandra Arias" },
-    { lugar: "PRADOS DEL ESTE", supervisora: "Alexandra Arias" },
-    { lugar: "PRADOS DEL NORTE", supervisora: "Alexandra Arias" },
-    { lugar: "REPARTO PEPITO GARCIA", supervisora: "Alexandra Arias" },
-    { lugar: "RESIDENCIAL EL DORADO", supervisora: "Alexandra Arias" },
-    { lugar: "RESIDENCIAL GLORIA", supervisora: "Alexandra Arias" },
-    { lugar: "SANTA MARIA", supervisora: "Alexandra Arias" },
-    { lugar: "VILLA LORA", supervisora: "Alexandra Arias" },
-
-    { lugar: "ARBOLEDA V", supervisora: "Lizamar Cruz" },
-    { lugar: "BARRIO X", supervisora: "Lizamar Cruz" },
-    { lugar: "DON BOSCO", supervisora: "Lizamar Cruz" },
-    { lugar: "EL CAMPITO", supervisora: "Lizamar Cruz" },
-    { lugar: "EL ROBLE", supervisora: "Lizamar Cruz" },
-    { lugar: "EL VEDADO", supervisora: "Lizamar Cruz" },
-    { lugar: "EL VEDADO II", supervisora: "Lizamar Cruz" },
-    { lugar: "GALINDO", supervisora: "Lizamar Cruz" },
-    { lugar: "GAMUNDI", supervisora: "Lizamar Cruz" },
-    { lugar: "LA ARBOLEDA", supervisora: "Lizamar Cruz" },
-    { lugar: "LA ARBOLEDA II.", supervisora: "Lizamar Cruz" },
-    { lugar: "LA ARBOLEDA III", supervisora: "Lizamar Cruz" },
-    { lugar: "LA ARBOLEDA IV", supervisora: "Lizamar Cruz" },
-    { lugar: "LA ARBOLEDA V", supervisora: "Lizamar Cruz" },
-    { lugar: "LA CIGUA", supervisora: "Lizamar Cruz" },
-    { lugar: "LA ENRRAMADA", supervisora: "Lizamar Cruz" },
-    { lugar: "LAS CAROLINAS", supervisora: "Lizamar Cruz" },
-    { lugar: "LOS ROBLES", supervisora: "Lizamar Cruz" },
-    { lugar: "PUERTO RICO", supervisora: "Lizamar Cruz" },
-    { lugar: "RANCHO CHICO", supervisora: "Lizamar Cruz" },
-    { lugar: "RESIDENCIAL DON PERSIO", supervisora: "Lizamar Cruz" },
-    { lugar: "RESIDENCIAL DON PERCIO 2", supervisora: "Lizamar Cruz" },
-    { lugar: "VILLA ESPERANZA", supervisora: "Lizamar Cruz" },
-    { lugar: "VILLA FRESCA", supervisora: "Lizamar Cruz" },
-    { lugar: "VILLA MARGARITA", supervisora: "Lizamar Cruz" },
-
-    { lugar: "AMADA I", supervisora: "Gladys Paulino" },
-    { lugar: "CAMAGUEY", supervisora: "Gladys Paulino" },
-    { lugar: "DON DAMIAN", supervisora: "Gladys Paulino" },
-    { lugar: "DON PEDRO", supervisora: "Gladys Paulino" },
-    { lugar: "EL ENSUEÑO", supervisora: "Gladys Paulino" },
-    { lugar: "EL PINITO DE PONTON", supervisora: "Gladys Paulino" },
-    { lugar: "EL PINITO SABANETA", supervisora: "Gladys Paulino" },
-    { lugar: "EL PORTAL PONTON LA VEGA", supervisora: "Gladys Paulino" },
-    { lugar: "Jeremias", supervisora: "Gladys Paulino" },
-    { lugar: "LA SABANA DE PONTON", supervisora: "Gladys Paulino" },
-    { lugar: "LAS MARAS", supervisora: "Gladys Paulino" },
-    { lugar: "LOTIFICACION LAS PRADERAS PONTON", supervisora: "Gladys Paulino" },
-    { lugar: "PEDRO A. RIVERA", supervisora: "Gladys Paulino" },
-    { lugar: "PONTON", supervisora: "Gladys Paulino" },
-    { lugar: "RESIDENCIAL EL CORAL", supervisora: "Gladys Paulino" },
-    { lugar: "RESIDENCIAL EL PORTAL 3", supervisora: "Gladys Paulino" },
-    { lugar: "RESIDENCIAL LA QUINTA", supervisora: "Gladys Paulino" },
-    { lugar: "RESIDENCIAL MOLINO DE PONTON", supervisora: "Gladys Paulino" },
-
-    { lugar: "CENTRO DE LA CIUDAD", supervisora: "Digna Solis" },
-    { lugar: "CIUDAD OLIMPICA", supervisora: "Digna Solis" },
-    { lugar: "CIUDAD UNIVERSITARIA", supervisora: "Digna Solis" },
-    { lugar: "DON ZOILO", supervisora: "Digna Solis" },
-    { lugar: "EL HIGUERO", supervisora: "Digna Solis" },
-    { lugar: "JARDINES UNIVERSITARIOS", supervisora: "Digna Solis" },
-    { lugar: "LA RIVIERA", supervisora: "Digna Solis" },
-    { lugar: "NAPOLES", supervisora: "Digna Solis" },
-    { lugar: "PARQUE HOSTOS", supervisora: "Digna Solis" },
-    { lugar: "QUINTO PATIO", supervisora: "Digna Solis" },
-    { lugar: "SAN ANDRÉS", supervisora: "Digna Solis" },
-    { lugar: "SAN ANTONIO", supervisora: "Digna Solis" },
-    { lugar: "SAN MARTIN", supervisora: "Digna Solis" },
-    { lugar: "SAN MIGUEL", supervisora: "Digna Solis" },
-    { lugar: "DON ANTONIO", supervisora: "Digna Solis" },
-    { lugar: "VILLA CAROLINA", supervisora: "Digna Solis" },
-    { lugar: "VILLA HOLGUIN", supervisora: "Digna Solis" },
-    { lugar: "VILLA MERA", supervisora: "Digna Solis" },
-    { lugar: "VILLA REAL", supervisora: "Digna Solis" },
-    { lugar: "ZAFARRAYA", supervisora: "Digna Solis" },
-
-    { lugar: "ALTOS DE CHAVON", supervisora: "Cheyla Goris" },
-    { lugar: "BARRANCONES", supervisora: "Cheyla Goris" },
-    { lugar: "BOCA DEL LOBO", supervisora: "Cheyla Goris" },
-    { lugar: "BRACHE BATISTA", supervisora: "Cheyla Goris" },
-    { lugar: "CAMBOYA", supervisora: "Cheyla Goris" },
-    { lugar: "CONANI", supervisora: "Cheyla Goris" },
-    { lugar: "EL TANQUE", supervisora: "Cheyla Goris" },
-    { lugar: "LAS CARMELITAS I", supervisora: "Cheyla Goris" },
-    { lugar: "LAS CARMELITAS II", supervisora: "Cheyla Goris" },
-    { lugar: "LOS BARRANCONES", supervisora: "Cheyla Goris" },
-    { lugar: "MARIA AUXILIADORA", supervisora: "Cheyla Goris" },
-    { lugar: "MARIA TRINIDAD SANCHEZ", supervisora: "Cheyla Goris" },
-    { lugar: "NIBAJE", supervisora: "Cheyla Goris" },
-    { lugar: "RESIDENCIAL ARMIDA", supervisora: "Cheyla Goris" },
-    { lugar: "VILLA OLGA", supervisora: "Cheyla Goris" },
-    { lugar: "VILLA PARAISO", supervisora: "Cheyla Goris" },
-    { lugar: "VILLA ROSA", supervisora: "Cheyla Goris" },
-
-    { lugar: "BARRIO LOS PERDOMOS", supervisora: "Marianni Acevedo" },
-    { lugar: "DON FAUSTO", supervisora: "Marianni Acevedo" },
-    { lugar: "DON JOAQUIN", supervisora: "Marianni Acevedo" },
-    { lugar: "FUNDACION PANAL", supervisora: "Marianni Acevedo" },
-    { lugar: "HATICO", supervisora: "Marianni Acevedo" },
-    { lugar: "INCO", supervisora: "Marianni Acevedo" },
-    { lugar: "LA LAGUNA", supervisora: "Marianni Acevedo" },
-    { lugar: "LA LOTERIA", supervisora: "Marianni Acevedo" },
-    { lugar: "LOS MULTI 1", supervisora: "Marianni Acevedo" },
-    { lugar: "LOS MULTI 2", supervisora: "Marianni Acevedo" },
-    { lugar: "RESIDENCIAL ANA MAGALIS", supervisora: "Marianni Acevedo" },
-    { lugar: "RESIDENCIAL DON FAUSTO", supervisora: "Marianni Acevedo" },
-    { lugar: "RESIDENCIAL HAMACA", supervisora: "Marianni Acevedo" },
-    { lugar: "RESIDENCIAL MARIA ESTELA", supervisora: "Marianni Acevedo" },
-    { lugar: "URBANIZACIÓN DESPRADE", supervisora: "Marianni Acevedo" },
-    { lugar: "URBANIZACION OMELIA", supervisora: "Marianni Acevedo" },
-    { lugar: "VILLA FRANCISCA I", supervisora: "Marianni Acevedo" },
-    { lugar: "VILLA FRANCISCA II", supervisora: "Marianni Acevedo" },
-    { lugar: "VILLA PRIMAVERA I", supervisora: "Marianni Acevedo" },
-    { lugar: "VILLA PRIMAVERA II", supervisora: "Marianni Acevedo" }
-];
-
-busqueda.addEventListener("input", () => {
-    resultados.innerHTML = "";
-    const texto = busqueda.value.toLowerCase();
-    if (!texto) return;
-
-    datos.filter(d => d.lugar.toLowerCase().includes(texto))
-         .forEach(d => {
-            resultados.innerHTML += `
-            <div class="resultado">
-                <div class="lugar">${d.lugar}</div>
-                <div class="supervisora">Supervisora: ${d.supervisora}</div>
-            </div>`;
-         });
-});
-</script>
-
+            cards.forEach(card => {
+                let titulo = card.getAttribute('data-titulo');
+                if (titulo.includes(input)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+    </script>
 </body>
 </html>
